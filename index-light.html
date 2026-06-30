@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف إنجاز - راشد السلمي</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: #d4c8a8;
+            background-image: linear-gradient(180deg, #c8bca0, #ddd0b8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        .book-wrap {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== COVER ===== */
+        .book-cover {
+            background: linear-gradient(135deg, #2c5f8a, #1a3a5c);
+            border-radius: 8px 8px 0 0;
+            padding: 14px 30px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #f0c040;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .book-cover h1 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .book-cover .author { font-size: 0.9rem; opacity: 0.9; }
+        .book-ribbon {
+            background: #f0c040;
+            color: #1a3a5c;
+            padding: 3px 16px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* ===== BODY ===== */
+        .book-body {
+            background: #faf6ee;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+            min-height: 460px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-pages {
+            display: flex;
+            min-height: 460px;
+        }
+        .page {
+            flex: 1;
+            padding: 28px 25px 35px;
+            overflow-y: auto;
+            max-height: 560px;
+            min-height: 460px;
+        }
+        .page::-webkit-scrollbar { width: 4px; }
+        .page::-webkit-scrollbar-thumb { background: #c8bca0; border-radius: 10px; }
+        .page.right { border-left: 1px solid #e6ddce; }
+        .page.left { border-right: 1px solid #e6ddce; }
+
+        /* ===== SHARED STYLES ===== */
+        .page h2 {
+            font-size: 1.3rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #f0c040;
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .page h3 {
+            font-size: 1rem;
+            color: #2c5f8a;
+            margin: 14px 0 8px;
+        }
+        .page p, .page li {
+            color: #3d3a30;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+        .page .sub { color: #8a7e66; font-size: 0.8rem; margin-bottom: 12px; }
+
+        /* ===== INFO ROW ===== */
+        .info-row {
+            display: flex;
+            padding: 6px 10px;
+            border-bottom: 1px dashed #e0d6c4;
+            font-size: 0.88rem;
+        }
+        .info-row .lbl { font-weight: 700; color: #1a3a5c; min-width: 90px; }
+        .info-row .val { color: #3d3a30; }
+
+        /* ===== LIST ===== */
+        .list { list-style: none; }
+        .list li {
+            padding: 5px 20px 5px 0;
+            border-bottom: 1px dashed #ece4d6;
+            font-size: 0.88rem;
+            position: relative;
+        }
+        .list li::before {
+            content: '📖';
+            position: absolute;
+            right: 0;
+            top: 5px;
+            font-size: 0.65rem;
+        }
+
+        /* ===== GOAL ===== */
+        .goal {
+            padding: 5px 24px 5px 0;
+            border-bottom: 1px dashed #ece4d6;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #3d3a30;
+            position: relative;
+        }
+        .goal .num {
+            position: absolute;
+            right: 0;
+            top: 5px;
+            font-weight: 700;
+            color: #2c5f8a;
+            font-size: 0.7rem;
+        }
+
+        /* ===== TABLE ===== */
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin: 8px 0;
+        }
+        .tbl th {
+            background: #eae3d4;
+            color: #1a3a5c;
+            padding: 6px 8px;
+            text-align: right;
+            font-weight: 700;
+            border: 1px solid #d6ccba;
+        }
+        .tbl td {
+            padding: 5px 8px;
+            border: 1px solid #d6ccba;
+            color: #3d3a30;
+        }
+        .tbl tr:nth-child(even) td { background: #f5efe4; }
+
+        /* ===== TAG ===== */
+        .tag {
+            display: inline-block;
+            background: #2c5f8a;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.68rem;
+            margin: 2px;
+        }
+        .tag.gold { background: #f0c040; color: #1a3a5c; }
+
+        /* ===== VM CARD ===== */
+        .vm-card {
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid #e0d6c4;
+        }
+        .vm-card.v { background: #eef4f8; border-color: #b8cfe0; }
+        .vm-card.m { background: #f8f2e8; border-color: #d8cbb8; }
+        .vm-card .icon { font-size: 1.4rem; }
+        .vm-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .vm-card.v h4 { color: #1a4a6e; }
+        .vm-card.m h4 { color: #7a5c2e; }
+
+        /* ===== STAT ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .stat {
+            background: #f5efe4;
+            border: 1px solid #e0d6c4;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+        .stat .n { font-size: 1.1rem; font-weight: 700; color: #1a3a5c; }
+        .stat .l { font-size: 0.72rem; color: #8a7e66; }
+
+        /* ===== COURSE ===== */
+        .course {
+            background: #f5efe4;
+            border: 1px solid #e0d6c4;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        .course .t { font-weight: 700; color: #1a3a5c; font-size: 0.9rem; }
+        .course .m { font-size: 0.78rem; color: #8a7e66; }
+
+        /* ===== QUOTE ===== */
+        .quote {
+            font-size: 0.82rem;
+            color: #8a7e66;
+            border-right: 3px solid #f0c040;
+            padding-right: 12px;
+            margin: 12px 0;
+            font-style: italic;
+        }
+
+        /* ===== AVATAR ===== */
+        .avatar {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2c5f8a,#1a3a5c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            font-weight: bold;
+            margin: 0 auto 8px;
+        }
+
+        /* ===== HIDDEN ===== */
+        .hidden { display: none; }
+
+        /* ===== FOOTER BAR ===== */
+        .book-footer {
+            background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
+            padding: 6px 20px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.7rem;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .book-footer .pnum { color: #f0c040; font-weight: 600; }
+
+        /* ===== NAV ===== */
+        .book-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 14px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            flex-wrap: wrap;
+        }
+        .book-nav button {
+            background: none;
+            border: 2px solid #2c5f8a;
+            color: #2c5f8a;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .book-nav button:hover { background: #2c5f8a; color: #fff; }
+        .book-nav button:disabled { opacity: 0.3; cursor: default; }
+        .book-nav button:disabled:hover { background: none; color: #2c5f8a; }
+        .book-nav .info { font-size: 0.85rem; color: #1a3a5c; font-weight: 600; min-width: 80px; text-align: center; }
+        .book-nav .dots { display: flex; gap: 5px; }
+        .book-nav .dots span {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #d6ccba;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .book-nav .dots span.active { background: #2c5f8a; transform: scale(1.3); }
+
+        /* ===== WELCOME ===== */
+        .welcome { text-align: center; padding: 20px; }
+        .welcome .big-icon { font-size: 3rem; }
+        .welcome h2 { font-size: 1.4rem; border-bottom: none; display: block; }
+        .welcome .welc-quote {
+            font-style: italic;
+            background: #f5efe4;
+            padding: 14px 20px;
+            border-radius: 8px;
+            border-right: 4px solid #f0c040;
+            margin: 14px 0;
+            font-size: 0.9rem;
+        }
+
+        /* ===== TOC ===== */
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-bottom: 1px dashed #e0d6c4;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 4px;
+        }
+        .toc-item:hover { background: rgba(44,95,138,0.06); }
+        .toc-item .toc-icon { font-size: 1.3rem; width: 34px; text-align: center; }
+        .toc-item .toc-info { flex: 1; }
+        .toc-item .toc-title { font-weight: 700; color: #1a3a5c; font-size: 0.9rem; }
+        .toc-item .toc-desc { font-size: 0.75rem; color: #8a7e66; }
+        .toc-item .toc-num { color: #b0a48a; font-size: 0.75rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .book-pages { flex-direction: column; }
+            .page {
+                max-height: none;
+                min-height: 280px;
+                padding: 18px 14px;
+            }
+            .page.right { border-left: none; border-bottom: 1px solid #e6ddce; }
+            .page.left { border-right: none; }
+            .book-cover { padding: 10px 16px; flex-direction: column; text-align: center; }
+            .book-cover h1 { font-size: 1rem; }
+            .stats { grid-template-columns: 1fr; }
+            .tbl { font-size: 0.72rem; }
+            .tbl th, .tbl td { padding: 4px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="book-wrap">
+
+    <!-- COVER -->
+    <div class="book-cover">
+        <h1>📘 ملف إنجاز إلكتروني</h1>
+        <span class="author">✍️ الأستاذ / راشد السلمي</span>
+        <div class="book-ribbon">📚 ملف مهني</div>
+    </div>
+
+    <!-- BOOK BODY -->
+    <div class="book-body">
+        <div class="book-pages" id="bookPages">
+
+            <!-- ===== SPREAD 0: Welcome + TOC ===== -->
+            <div class="page right" data-pn="1">
+                <div class="welcome">
+                    <div class="big-icon">📖</div>
+                    <h2>بسم الله الرحمن الرحيم</h2>
+                    <p style="color:#8a7e66; font-size:0.9rem; margin-bottom:10px;">ملف الإنجاز الإلكتروني للأستاذ راشد السلمي</p>
+                    <div class="welc-quote">
+                        "أسعى لتحقيق مستوى تعليمي أفضل من منظور علمي متواز،<br>وضمان المشاركة الفعالة في كافة المجالات التربية والتعليمية"
+                    </div>
+                    <p style="color:#5a4f3a; font-size:0.88rem; margin-top:12px;">
+                        هذا الملف يوثق المسيرة المهنية والإنجازات التعليمية ويشمل السيرة الذاتية والرؤية والرسالة والأهداف وتوزيع المنهج وأوراق العمل والإختبارات وتحليل النتائج والدورات التدريبية.
+                    </p>
+                </div>
+            </div>
+            <div class="page left" data-pn="2">
+                <h2 style="display:block; text-align:center;">📑 فهرس المحتويات</h2>
+                <div class="toc-item" onclick="go(1)"><span class="toc-icon">👤</span><div class="toc-info"><div class="toc-title">السيرة الذاتية</div><div class="toc-desc">المعلومات الشخصية والمؤهلات</div></div><span class="toc-num">ص ٣-٤</span></div>
+                <div class="toc-item" onclick="go(2)"><span class="toc-icon">🎯</span><div class="toc-info"><div class="toc-title">الرؤية والرسالة</div><div class="toc-desc">الرؤية التعليمية والرسالة</div></div><span class="toc-num">ص ٥-٦</span></div>
+                <div class="toc-item" onclick="go(3)"><span class="toc-icon">📋</span><div class="toc-info"><div class="toc-title">الأهداف العامة</div><div class="toc-desc">أهداف سياسة التعليم</div></div><span class="toc-num">ص ٧-٨</span></div>
+                <div class="toc-item" onclick="go(4)"><span class="toc-icon">📚</span><div class="toc-info"><div class="toc-title">توزيع المنهج</div><div class="toc-desc">توزيع المنهج الدراسي</div></div><span class="toc-num">ص ٩-١٠</span></div>
+                <div class="toc-item" onclick="go(5)"><span class="toc-icon">📝</span><div class="toc-info"><div class="toc-title">أوراق العمل</div><div class="toc-desc">أوراق العمل والتمارين</div></div><span class="toc-num">ص ١١-١٢</span></div>
+                <div class="toc-item" onclick="go(6)"><span class="toc-icon">✏️</span><div class="toc-info"><div class="toc-title">الإختبارات</div><div class="toc-desc">نماذج الإختبارات</div></div><span class="toc-num">ص ١٣-١٤</span></div>
+                <div class="toc-item" onclick="go(7)"><span class="toc-icon">📊</span><div class="toc-info"><div class="toc-title">تحليل النتائج</div><div class="toc-desc">تحليل نتائج الطلاب</div></div><span class="toc-num">ص ١٥-١٦</span></div>
+                <div class="toc-item" onclick="go(8)"><span class="toc-icon">🎓</span><div class="toc-info"><div class="toc-title">دوراتي التدريبية</div><div class="toc-desc">الدورات المهنية</div></div><span class="toc-num">ص ١٧-١٨</span></div>
+            </div>
+
+            <!-- ===== SPREAD 1: CV ===== -->
+            <div class="page right hidden" data-pn="3">
+                <h2>👤 السيرة الذاتية</h2>
+                <p class="sub">المعلومات الشخصية والمؤهلات</p>
+                <div style="background:#f5efe4; border-radius:6px; padding:14px; text-align:center; margin-bottom:14px; border:1px solid #e0d6c4;">
+                    <div class="avatar">ر</div>
+                    <div style="font-weight:700; font-size:1.1rem; color:#1a3a5c;">راشد السلمي</div>
+                    <div style="font-size:0.8rem; color:#8a7e66;">معلم | ملف إنجاز إلكتروني</div>
+                </div>
+                <div class="info-row"><span class="lbl">الإسم</span><span class="val">راشد السلمي</span></div>
+                <div class="info-row"><span class="lbl">المؤهل</span><span class="val">بكالوريوس ...</span></div>
+                <div class="info-row"><span class="lbl">التخصص</span><span class="val">............</span></div>
+                <div class="info-row"><span class="lbl">عام التخرج</span><span class="val">...... هـ</span></div>
+                <div class="info-row"><span class="lbl">الجنسية</span><span class="val">سعودي</span></div>
+                <div class="info-row"><span class="lbl">البريد</span><span class="val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bdd8c5dcd0cdd1d8fdd8d0dcd4d193ded2d0">[email&#160;protected]</a></span></div>
+            </div>
+            <div class="page left hidden" data-pn="4">
+                <h3>💼 الخبرات المهنية</h3>
+                <ul class="list">
+                    <li>خبرة في التدريس لمدة ......</li>
+                    <li>خبرة في إعداد المناهج ......</li>
+                    <li>خبرة في تقييم الطلاب ......</li>
+                    <li>المشاركة في الأنشطة المدرسية ......</li>
+                    <li>الإشراف على البرامج التعليمية ......</li>
+                </ul>
+                <h3>📜 المهارات</h3>
+                <div style="margin-bottom:8px;">
+                    <span class="tag">إدارة الصف</span>
+                    <span class="tag">التخطيط</span>
+                    <span class="tag gold">التقنية</span>
+                    <span class="tag">التواصل</span>
+                    <span class="tag gold">العمل الجماعي</span>
+                    <span class="tag">التقييم</span>
+                </div>
+                <div class="quote">"التعليم ليس ملء دلو، بل إشعال نار" - ويليام بتلر ييتس</div>
+            </div>
+
+            <!-- ===== SPREAD 2: Vision ===== -->
+            <div class="page right hidden" data-pn="5">
+                <h2>🎯 الرؤية والرسالة</h2>
+                <p class="sub">الرؤية التعليمية والرسالة المهنية</p>
+                <div class="vm-card v">
+                    <div class="icon">👁️</div>
+                    <h4>الرؤية</h4>
+                    <p style="font-size:0.9rem;">أسعى لتحقيق مستوى تعليمي أفضل من منظور علمي متواز وضمان المشاركة الفعالة في كافة المجالات التربية والتعليمية.</p>
+                </div>
+                <div class="vm-card m">
+                    <div class="icon">📜</div>
+                    <h4>الرسالة</h4>
+                    <ul class="list">
+                        <li>الارتقاء بالأداء التعليمي من خلال تجديد الأساليب وتطويرها.</li>
+                        <li>دعم مشاركة المتعلمين في كافة الأنشطة التعليمية والمبادرات.</li>
+                        <li>تطوير العلاقات الاجتماعية بما يحقق التنمية والنمو المعرفي.</li>
+                        <li>القيام بدور تحفيزي فعال بما يحقق التنافس الإيجابي بين المتعلمين.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="page left hidden" data-pn="6">
+                <h3>🌟 القيم الأساسية</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0;">
+                    <div style="background:#f5efe4; border-radius:6px; padding:12px; text-align:center; border:1px solid #e0d6c4;"><div style="font-size:1.4rem;">📖</div><div style="font-weight:600; font-size:0.8rem; color:#1a3a5c;">المعرفة</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:12px; text-align:center; border:1px solid #e0d6c4;"><div style="font-size:1.4rem;">🤝</div><div style="font-weight:600; font-size:0.8rem; color:#1a3a5c;">التعاون</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:12px; text-align:center; border:1px solid #e0d6c4;"><div style="font-size:1.4rem;">💡</div><div style="font-weight:600; font-size:0.8rem; color:#1a3a5c;">الابتكار</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:12px; text-align:center; border:1px solid #e0d6c4;"><div style="font-size:1.4rem;">⚖️</div><div style="font-weight:600; font-size:0.8rem; color:#1a3a5c;">التميز</div></div>
+                </div>
+                <div class="quote">"التربية هي إنشاء الإنسان في كيانه الجسمي والعقلي والخلقي" - محمد قطب</div>
+            </div>
+
+            <!-- ===== SPREAD 3: Goals ===== -->
+            <div class="page right hidden" data-pn="7">
+                <h2>📋 الأهداف العامة</h2>
+                <p class="sub">أهداف سياسة التعليم (١-١٠)</p>
+                <div class="goal"><span class="num">١</span> تنمية روح الولاء لشريعة الإسلام.</div>
+                <div class="goal"><span class="num">٢</span> النصيحة لكتاب الله وسنة رسوله.</div>
+                <div class="goal"><span class="num">٣</span> تزويد الفرد بالقدرات اللازمة لحمل رسالة الإسلام.</div>
+                <div class="goal"><span class="num">٤</span> تحقيق الخلق القرآني في المسلم.</div>
+                <div class="goal"><span class="num">٥</span> تربية المواطن المؤمن ليكون لبنة صالحة.</div>
+                <div class="goal"><span class="num">٦</span> تزويد الطالب بالمعلومات الثقافية والخبرات.</div>
+                <div class="goal"><span class="num">٧</span> تنمية إحساس الطلاب بمشكلات المجتمع.</div>
+                <div class="goal"><span class="num">٨</span> تأكيد كرامة الفرد وتنمية قدراته.</div>
+                <div class="goal"><span class="num">٩</span> دراسة عظيم الخلق واكتشاف الأسرار.</div>
+                <div class="goal"><span class="num">١٠</span> بيان الانسجام بين العلم والدين.</div>
+            </div>
+            <div class="page left hidden" data-pn="8">
+                <h3>الأهداف التربوية (١١-٢٠)</h3>
+                <div class="goal"><span class="num">١١</span> تكوين الفكر الإسلامي المنهجي.</div>
+                <div class="goal"><span class="num">١٢</span> رفع مستوى الصحة النفسية.</div>
+                <div class="goal"><span class="num">١٣</span> تشجيع روح البحث والتفكير العلمي.</div>
+                <div class="goal"><span class="num">١٤</span> الاهتمام بالإنجازات العالمية.</div>
+                <div class="goal"><span class="num">١٥</span> تنمية الفكر الرياضي.</div>
+                <div class="goal"><span class="num">١٦</span> تنمية مهارات القراءة والمطالعة.</div>
+                <div class="goal"><span class="num">١٧</span> اكتساب القدرة على التعبير الصحيح.</div>
+                <div class="goal"><span class="num">١٨</span> تنمية القدرة اللغوية.</div>
+                <div class="goal"><span class="num">١٩</span> تدريس التاريخ واستخلاص العبر.</div>
+                <div class="goal"><span class="num">٢٠</span> تبصير الطلاب بالأمجاد الإسلامية.</div>
+            </div>
+
+            <!-- ===== SPREAD 4: Curriculum ===== -->
+            <div class="page right hidden" data-pn="9">
+                <h2>📚 توزيع المنهج</h2>
+                <p class="sub">توزيع المنهج الدراسي للعام</p>
+                <table class="tbl"><thead><tr><th>الأسبوع</th><th>الوحدة</th><th>الموضوع</th></tr></thead>
+                <tbody>
+                    <tr><td>١</td><td>الأولى</td><td>المقدمة</td></tr>
+                    <tr><td>٢</td><td>الأولى</td><td>الدرس الأول</td></tr>
+                    <tr><td>٣</td><td>الأولى</td><td>الدرس الثاني 📝</td></tr>
+                    <tr><td>٤</td><td>الثانية</td><td>الدرس الأول</td></tr>
+                    <tr><td>٥</td><td>الثانية</td><td>الدرس الثاني</td></tr>
+                    <tr><td>٦</td><td>الثانية</td><td>الدرس الثالث 🔄</td></tr>
+                    <tr><td>٧</td><td>الثالثة</td><td>الدرس الأول</td></tr>
+                    <tr><td>٨</td><td>الثالثة</td><td>الدرس الثاني</td></tr>
+                    <tr><td>٩</td><td>الثالثة</td><td>الدرس الثالث 📝</td></tr>
+                    <tr><td>١٠</td><td>الرابعة</td><td>الدرس الأول</td></tr>
+                    <tr><td>١١</td><td>الرابعة</td><td>الدرس الثاني</td></tr>
+                    <tr><td>١٢</td><td>الرابعة</td><td>الدرس الثالث</td></tr>
+                    <tr><td>١٣</td><td>مراجعة</td><td>مراجعة عامة</td></tr>
+                    <tr><td>١٤</td><td>اختبارات</td><td>الاختبارات النهائية</td></tr>
+                </tbody></table>
+            </div>
+            <div class="page left hidden" data-pn="10">
+                <h3>🗂️ ملخص الوحدات</h3>
+                <div style="display:grid; gap:6px; margin-top:6px;">
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; border-right:4px solid #2c5f8a;"><div style="font-weight:700; color:#1a3a5c;font-size:0.9rem;">الوحدة الأولى</div><div style="font-size:0.78rem; color:#8a7e66;">أسابيع ١-٣ | تمهيد + درسين</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; border-right:4px solid #2c5f8a;"><div style="font-weight:700; color:#1a3a5c;font-size:0.9rem;">الوحدة الثانية</div><div style="font-size:0.78rem; color:#8a7e66;">أسابيع ٤-٦ | ٣ دروس</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; border-right:4px solid #2c5f8a;"><div style="font-weight:700; color:#1a3a5c;font-size:0.9rem;">الوحدة الثالثة</div><div style="font-size:0.78rem; color:#8a7e66;">أسابيع ٧-٩ | ٣ دروس</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; border-right:4px solid #2c5f8a;"><div style="font-weight:700; color:#1a3a5c;font-size:0.9rem;">الوحدة الرابعة</div><div style="font-size:0.78rem; color:#8a7e66;">أسابيع ١٠-١٢ | ٣ دروس</div></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; border-right:4px solid #f0c040;"><div style="font-weight:700; color:#1a3a5c;font-size:0.9rem;">مراجعة واختبارات</div><div style="font-size:0.78rem; color:#8a7e66;">أسابيع ١٣-١٤</div></div>
+                </div>
+            </div>
+
+            <!-- ===== SPREAD 5: Worksheets ===== -->
+            <div class="page right hidden" data-pn="11">
+                <h2>📝 أوراق العمل</h2>
+                <p class="sub">أوراق العمل والتمارين التعليمية</p>
+                <div style="display:grid; gap:6px;">
+                    <div style="background:#f5efe4; border:1px solid #e0d6c4; border-radius:6px; padding:10px; display:flex; align-items:center; gap:10px;"><span style="font-size:1.5rem;">📄</span><div style="flex:1;"><div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">ورقة عمل ١</div><div style="font-size:0.72rem; color:#8a7e66;">الوحدة الأولى - الدرس الأول</div></div><span class="tag">PDF</span><span class="tag gold">تحميل</span></div>
+                    <div style="background:#f5efe4; border:1px solid #e0d6c4; border-radius:6px; padding:10px; display:flex; align-items:center; gap:10px;"><span style="font-size:1.5rem;">📄</span><div style="flex:1;"><div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">ورقة عمل ٢</div><div style="font-size:0.72rem; color:#8a7e66;">الوحدة الأولى - الدرس الثاني</div></div><span class="tag">PDF</span><span class="tag gold">تحميل</span></div>
+                    <div style="background:#f5efe4; border:1px solid #e0d6c4; border-radius:6px; padding:10px; display:flex; align-items:center; gap:10px;"><span style="font-size:1.5rem;">📄</span><div style="flex:1;"><div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">ورقة عمل ٣</div><div style="font-size:0.72rem; color:#8a7e66;">الوحدة الثانية - الدرس الأول</div></div><span class="tag">PDF</span><span class="tag gold">تحميل</span></div>
+                    <div style="background:#f5efe4; border:1px solid #e0d6c4; border-radius:6px; padding:10px; display:flex; align-items:center; gap:10px;"><span style="font-size:1.5rem;">📄</span><div style="flex:1;"><div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">ورقة عمل ٤</div><div style="font-size:0.72rem; color:#8a7e66;">الوحدة الثانية - الدرس الثاني</div></div><span class="tag">PDF</span><span class="tag gold">تحميل</span></div>
+                </div>
+            </div>
+            <div class="page left hidden" data-pn="12">
+                <h3>📋 متابعة أوراق العمل</h3>
+                <table class="tbl"><thead><tr><th>الورقة</th><th>الوحدة</th><th>الحالة</th></tr></thead>
+                <tbody>
+                    <tr><td>ورقة ١</td><td>الأولى</td><td>✅ تم</td></tr>
+                    <tr><td>ورقة ٢</td><td>الأولى</td><td>✅ تم</td></tr>
+                    <tr><td>ورقة ٣</td><td>الثانية</td><td>✅ تم</td></tr>
+                    <tr><td>ورقة ٤</td><td>الثانية</td><td>⏳ قيد الإعداد</td></tr>
+                    <tr><td>ورقة ٥</td><td>الثالثة</td><td>⏳ قيد الإعداد</td></tr>
+                </tbody></table>
+                <div style="margin-top:10px; background:#f5efe4; border-radius:6px; padding:12px; border-right:4px solid #2c5f8a;">
+                    <div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">📌 ملاحظات</div>
+                    <div style="font-size:0.8rem; color:#3d3a30; margin-top:4px;">يتم تحديث أوراق العمل أسبوعياً وفق الخطة الدراسية.</div>
+                </div>
+            </div>
+
+            <!-- ===== SPREAD 6: Exams ===== -->
+            <div class="page right hidden" data-pn="13">
+                <h2>✏️ الإختبارات</h2>
+                <p class="sub">نماذج الإختبارات والتقييمات</p>
+                <table class="tbl"><thead><tr><th>الإختبار</th><th>الفصل</th><th>الدرجة</th></tr></thead>
+                <tbody>
+                    <tr><td>الفترة الأولى</td><td>الأول</td><td>٢٠</td></tr>
+                    <tr><td>منتصف الفصل</td><td>الأول</td><td>٤٠</td></tr>
+                    <tr><td>الفترة الثانية</td><td>الأول</td><td>٢٠</td></tr>
+                    <tr><td>النهائي</td><td>الأول</td><td>٤٠</td></tr>
+                    <tr><td>الفترة الأولى</td><td>الثاني</td><td>٢٠</td></tr>
+                    <tr><td>منتصف الفصل</td><td>الثاني</td><td>٤٠</td></tr>
+                    <tr><td>الفترة الثانية</td><td>الثاني</td><td>٢٠</td></tr>
+                    <tr><td>النهائي</td><td>الثاني</td><td>٤٠</td></tr>
+                </tbody></table>
+            </div>
+            <div class="page left hidden" data-pn="14">
+                <h3>📊 توزيع الدرجات</h3>
+                <div style="display:grid; gap:6px; margin-top:8px;">
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; display:flex; justify-content:space-between;"><span style="font-weight:600;color:#1a3a5c;">أعمال السنة</span><span style="background:#2c5f8a;color:#fff;padding:2px 14px;border-radius:10px;font-weight:700;">٤٠</span></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; display:flex; justify-content:space-between;"><span style="font-weight:600;color:#1a3a5c;">منتصف الفصل</span><span style="background:#2c5f8a;color:#fff;padding:2px 14px;border-radius:10px;font-weight:700;">٤٠</span></div>
+                    <div style="background:#f5efe4; border-radius:6px; padding:10px; display:flex; justify-content:space-between;"><span style="font-weight:600;color:#1a3a5c;">الاختبار النهائي</span><span style="background:#f0c040;color:#1a3a5c;padding:2px 14px;border-radius:10px;font-weight:700;">٤٠</span></div>
+                    <div style="background:linear-gradient(135deg,#1a3a5c,#2c5f8a); border-radius:6px; padding:10px; display:flex; justify-content:space-between;color:#fff;"><span style="font-weight:700;">المجموع الكلي</span><span style="background:#f0c040;color:#1a3a5c;padding:2px 14px;border-radius:10px;font-weight:700;">١٠٠</span></div>
+                </div>
+            </div>
+
+            <!-- ===== SPREAD 7: Results ===== -->
+            <div class="page right hidden" data-pn="15">
+                <h2>📊 تحليل النتائج</h2>
+                <p class="sub">إحصائيات ومتابعة الأداء</p>
+                <div class="stats">
+                    <div class="stat"><div style="font-size:1.2rem;">📈</div><div class="n">٪٪</div><div class="l">نسبة النجاح</div></div>
+                    <div class="stat"><div style="font-size:1.2rem;">🎯</div><div class="n">--</div><div class="l">المعدل العام</div></div>
+                    <div class="stat"><div style="font-size:1.2rem;">🏆</div><div class="n">--</div><div class="l">أعلى درجة</div></div>
+                    <div class="stat"><div style="font-size:1.2rem;">📉</div><div class="n">--</div><div class="l">أقل درجة</div></div>
+                </div>
+                <table class="tbl"><thead><tr><th>الطالب</th><th>ف١</th><th>منتصف</th><th>ف٢</th><th>نهائي</th><th>المجموع</th></tr></thead>
+                <tbody>
+                    <tr><td>طالب ١</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+                    <tr><td>طالب ٢</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+                    <tr><td>طالب ٣</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+                    <tr><td>طالب ٤</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+                    <tr><td>طالب ٥</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+                </tbody></table>
+            </div>
+            <div class="page left hidden" data-pn="16">
+                <h3>📌 تحليل الأداء</h3>
+                <div style="background:#f5efe4; border-radius:6px; padding:14px; margin-bottom:8px; border-right:4px solid #2c5f8a;">
+                    <div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">نقاط القوة</div>
+                    <ul class="list" style="margin-top:4px;"><li>......</li><li>......</li><li>......</li></ul>
+                </div>
+                <div style="background:#f5efe4; border-radius:6px; padding:14px; border-right:4px solid #f0c040;">
+                    <div style="font-weight:700; color:#1a3a5c; font-size:0.85rem;">فرص التحسين</div>
+                    <ul class="list" style="margin-top:4px;"><li>......</li><li>......</li><li>......</li></ul>
+                </div>
+                <div style="margin-top:10px; padding:10px; background:#eef4f8; border-radius:6px; text-align:center; border:1px solid #b8cfe0;">
+                    <div style="font-size:1.2rem;">📈</div>
+                    <div style="font-size:0.8rem; color:#1a4a6e;">يتم تحديث النتائج بعد كل اختبار</div>
+                </div>
+            </div>
+
+            <!-- ===== SPREAD 8: Courses ===== -->
+            <div class="page right hidden" data-pn="17">
+                <h2>🎓 دوراتي التدريبية</h2>
+                <p class="sub">الدورات المهنية والتطوير الذاتي</p>
+                <div class="course"><div class="t">💻 دورة التقنيات التعليمية</div><div class="m">مقدمة من: ........ | التاريخ: ..../..../....</div><span class="tag gold">شهادة</span></div>
+                <div class="course"><div class="t">📊 دورة تحليل البيانات</div><div class="m">مقدمة من: ........ | التاريخ: ..../..../....</div><span class="tag gold">شهادة</span></div>
+                <div class="course"><div class="t">🧠 دورة استراتيجيات التدريس</div><div class="m">مقدمة من: ........ | التاريخ: ..../..../....</div><span class="tag gold">شهادة</span></div>
+                <div class="course"><div class="t">📋 دورة التقييم والقياس</div><div class="m">مقدمة من: ........ | التاريخ: ..../..../....</div><span class="tag gold">شهادة</span></div>
+            </div>
+            <div class="page left hidden" data-pn="18">
+                <h3>📅 خطة التطوير المهني</h3>
+                <table class="tbl"><thead><tr><th>المجال</th><th>الدورة</th><th>المدة</th></tr></thead>
+                <tbody>
+                    <tr><td>تقنيات التعليم</td><td>......</td><td>......</td></tr>
+                    <tr><td>طرق التدريس</td><td>......</td><td>......</td></tr>
+                    <tr><td>التقويم</td><td>......</td><td>......</td></tr>
+                    <tr><td>القيادة</td><td>......</td><td>......</td></tr>
+                </tbody></table>
+                <div style="margin-top:14px; background:#faf6ee; border-radius:8px; padding:14px; text-align:center; border:2px dashed #d6ccba;">
+                    <div style="font-size:1.6rem;">🎯</div>
+                    <div style="font-weight:700; color:#1a3a5c;">التعلم المستمر</div>
+                    <div style="font-size:0.8rem; color:#8a7e66;">مفتاح التميز في العملية التعليمية</div>
+                </div>
+                <div class="quote">"العلم ليس ما حفظ، بل ما نفع" - الإمام الشافعي</div>
+            </div>
+
+        </div><!-- /book-pages -->
+    </div><!-- /book-body -->
+
+    <!-- FOOTER -->
+    <div class="book-footer">
+        <span>📘 ملف إنجاز إلكتروني</span>
+        <span class="pnum" id="pageIndicator">الصفحة ١-٢ من ١٨</span>
+        <span>الأستاذ / راشد السلمي</span>
+    </div>
+
+    <!-- NAV -->
+    <div class="book-nav">
+        <button onclick="goTo(0)" id="firstBtn" disabled>⏮</button>
+        <button onclick="prev()" id="prevBtn" disabled>◀</button>
+        <div class="dots" id="navDots"></div>
+        <span class="info" id="navInfo">١ / ٩</span>
+        <button onclick="next()" id="nextBtn">▶</button>
+        <button onclick="goTo(total-1)" id="lastBtn">⏭</button>
+    </div>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ===== SIMPLE BOOK NAVIGATION =====
+const total = 9; // spreads 0-8
+let cur = 0;
+
+function show(i) {
+    const pages = document.querySelectorAll('.page');
+    const s = i * 2;
+    pages.forEach((p, idx) => {
+        p.classList.toggle('hidden', idx < s || idx >= s + 2);
+    });
+    document.getElementById('pageIndicator').textContent = `الصفحة ${s+1}-${Math.min(s+2, pages.length)} من ${pages.length}`;
+    document.getElementById('navInfo').textContent = `${i+1} / ${total}`;
+    document.querySelectorAll('.dots span').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    document.getElementById('firstBtn').disabled = i === 0;
+    document.getElementById('prevBtn').disabled = i === 0;
+    document.getElementById('nextBtn').disabled = i === total - 1;
+    document.getElementById('lastBtn').disabled = i === total - 1;
+    cur = i;
+}
+
+function next() { if (cur < total - 1) show(cur + 1); }
+function prev() { if (cur > 0) show(cur - 1); }
+function goTo(i) { if (i >= 0 && i < total) show(i); }
+function go(i) { goTo(i); }
+
+// Init dots
+(function() {
+    const c = document.getElementById('navDots');
+    for (let i = 0; i < total; i++) {
+        const s = document.createElement('span');
+        s.className = i === 0 ? 'active' : '';
+        s.onclick = function() { goTo(i); };
+        c.appendChild(s);
+    }
+    show(0);
+})();
+
+// Keyboard
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') prev();
+    else if (e.key === 'ArrowLeft') next();
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(total-1);
+});
+
+// Touch
+(function() {
+    let sx = 0;
+    document.addEventListener('touchstart', function(e) { sx = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', function(e) {
+        const d = e.changedTouches[0].screenX - sx;
+        if (Math.abs(d) > 50) { d > 0 ? prev() : next(); }
+    });
+})();
+</script>
+
+</body>
+</html>
